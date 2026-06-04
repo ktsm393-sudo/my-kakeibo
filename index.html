@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>家計管理アプリ</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .guide-container {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        .guide-container h3 {
+            margin-top: 0;
+            color: #166534;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .guide-list {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 13px;
+            color: #14532d;
+        }
+        .guide-list li {
+            margin-bottom: 8px;
+        }
+        .guide-list strong {
+            color: #166534;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>家計管理財務システム</h1>
+    <p>月次自動決算・PDFクレンジングエンジン搭載</p>
+
+    <div class="guide-container">
+        <h3>📖 クイック・スタートガイド（簿記実務者向け前提ルール）</h3>
+        <ul class="guide-list">
+            <li><strong>データ構造：</strong>ローカルストレージへの永続化を行っています。諸口を用いた複合仕訳には非対応のため、<strong>1対1の単一仕訳（一取引一仕訳）</strong>で起票してください。</li>
+            <li><strong>金額の検証：</strong>クライアントサイドで貸借一致チェック（Validate）を行っています。不一致時はアラートが発動し登録をブロックします。</li>
+            <li><strong>P/Lのセグメント表示：</strong>費用科目は動的に<strong>「固定費」「変動費」</strong>へ自動区分・集計され、各々小計が出力されます。</li>
+            <li><strong>決算ロジック：</strong>月末23:59時点でアクティブな場合、または月跨ぎ後の初回ロード時に<strong>「前月決算（PDF自動ダウンロード＋元帳クレンジング）」</strong>が自律駆動します。</li>
+            <li><strong>全データリセット：</strong>実行すると、LocalStorage内の仕訳データが完全に削除されます。一度消去した元帳は復元できませんので、必ず事前に当月のPDF決算を出力してから実行してください。</li>
+        </ul>
+    </div>
+
+    <div class="form-container">
+        <h3>仕訳データの入力</h3>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>取引日付</label>
+                <input type="date" id="input-date" value="2026-06-04">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label><span class="side-badge badge-deb">借方</span> 勘定科目（お金の使い道／プラス）</label>
+                <select id="input-deb-acc">
+                    <option value="">-- 選択してください --</option>
+                    <option value="普通預金">普通預金（資産）</option>
+                    <option value="現金">現金（資産）</option>
+                    <option value="住居費">住居費（固定費）</option>
+                    <option value="水道光熱費">水道光熱費（固定費）</option>
+                    <option value="社会保険料">社会保険料（固定費）</option>
+                    <option value="生命保険料">生命保険料（固定費）</option>
+                    <option value="通信費">通信費（固定費）</option>
+                    <option value="教育費(固定)">教育費(塾等)（固定費）</option>
+                    <option value="サブスク費">サブスク費（固定費）</option>
+                    <option value="税金">税金（固定費）</option>
+                    <option value="火災保険料">火災保険料（固定費）</option>
+                    <option value="自動車保険料">自動車保険料（固定費）</option>
+                    <option value="年会費">年会費（固定費）</option>
+                    <option value="車検費">車検費（固定費）</option>
+                    <option value="教育費(不定期)">教育費(授業料等)（固定費）</option>
+                    <option value="食費">食費（変動費）</option>
+                    <option value="日用品費">日用品費（変動費）</option>
+                    <option value="被服費">被服費（変動費）</option>
+                    <option value="美容費">美容費（変動費）</option>
+                    <option value="医療費">医療費（変動費）</option>
+                    <option value="交通費">交通費（変動費）</option>
+                    <option value="ガソリン費">ガソリン費（変動費）</option>
+                    <option value="交際費">交際費（変動費）</option>
+                    <option value="娯楽費">娯楽費（変動費）</option>
+                    <option value="家電・家具">家電・家具（変動費）</option>
+                    <option value="車購入・諸経費">車購入・諸経費（変動費）</option>
+                    <option value="旅行">旅行（変動費）</option>
+                    <option value="冠婚葬祭">冠婚葬祭（変動費）</option>
+                    <option value="卒業入学費用">卒業入学費用（変動費）</option>
+                    <option value="病気やケガの治療費">病気ケガ治療費（変動費）</option>
+                    <option value="引越し">引越し（変動費）</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>借方金額</label>
+                <input type="number" id="input-deb-amt" placeholder="¥ 0">
+            </div>
+
+            <div class="equals-sign">＝</div>
+
+            <div class="form-group">
+                <label><span class="side-badge badge-cr">貸方</span> 勘定科目（お金の出どころ／マイナス）</label>
+                <select id="input-cr-acc">
+                    <option value="">-- 選択してください --</option>
+                    <option value="給与">給与（収益）</option>
+                    <option value="雑収入">雑収入（収益）</option>
+                    <option value="普通預金">普通預金（資産）</option>
+                    <option value="現金">現金（資産）</option>
+                    <option value="クレジットカード">クレジットカード（負債）</option>
+                    <option value="未払金">未払金（負債）</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>貸方金額</label>
+                <input type="number" id="input-cr-amt" placeholder="¥ 0">
+            </div>
+        </div>
+
+        <div class="form-row" style="margin-top: 20px; justify-content: space-between; width: 100%;">
+            <div class="form-group" style="flex: 1; max-width: 500px;">
+                <label>摘要（取引のメモ）</label>
+                <input type="text" id="input-desc" placeholder="例: カインズで日用品購入、6月分給与振り込み など" style="width: 100%;">
+            </div>
+            <div style="margin-top: 20px;">
+                <button id="btn-submit">仕訳登録</button>
+                <button id="btn-reset">全データリセット</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="report-area" style="padding: 15px; background-color: #ffffff; border-radius: 8px;">
+        <div class="reports-wrapper">
+            <div class="report-box">
+                <h2>貸借対照表 (B/S)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 35%;">借方 (資産の部)</th>
+                            <th style="width: 15%; text-align: right;">金額</th>
+                            <th style="width: 35%;">貸方 (負債・純資産の部)</th>
+                            <th style="width: 15%; text-align: right;">金額</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bs-rows"></tbody>
+                    <tfoot>
+                        <tr>
+                            <td>資産合計</td>
+                            <td id="bs-total-debit" class="num">0</td>
+                            <td>負債・純資産合計</td>
+                            <td id="bs-total-credit" class="num">0</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="report-box">
+                <h2>損益計算書 (P/L)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 35%;">借方 (費用の部)</th>
+                            <th style="width: 15%; text-align: right;">金額</th>
+                            <th style="width: 35%;">貸方 (収益の部)</th>
+                            <th style="width: 15%; text-align: right;">金額</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pl-rows"></tbody>
+                    <tfoot>
+                        <tr>
+                            <td>費用・純利益 合計</td>
+                            <td id="pl-total-debit" class="num">0</td>
+                            <td>収益・純損失 合計</td>
+                            <td id="pl-total-credit" class="num">0</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <div class="ledger-box">
+            <h2>仕訳帳（履歴一覧）</h2>
+            <table class="ledger-table">
+                <thead>
+                    <tr>
+                        <th style="width: 6%;">No.</th>
+                        <th style="width: 12%;">日付</th>
+                        <th style="width: 25%;">摘要</th>
+                        <th style="width: 18%;">借方科目</th>
+                        <th style="width: 13%; text-align: right;">借方金額</th>
+                        <th style="width: 18%;">貸方科目</th>
+                        <th style="width: 13%; text-align: right;">貸方金額</th>
+                        <th style="width: 10%">操作</th>
+                    </tr>
+                </thead>
+                <tbody id="journal-rows"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,274 @@
+/* =========================================================================
+   🌐 全体・ベースシステム（モダンなフォントと配色）
+   ========================================================================= */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+    color: #333333;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 30px;
+    line-height: 1.6;
+}
+
+/* スマホでは画面の余白を少し狭くして広く使う */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+}
+
+h1 {
+    font-size: 24px;
+    color: #1e293b;
+    margin-bottom: 5px;
+}
+
+p {
+    color: #64748b;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 35px 0;
+}
+
+/* =========================================================================
+   📥 仕訳入力フォームのデザイン
+   ========================================================================= */
+.form-container {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+    .form-container {
+        padding: 16px;
+    }
+}
+
+.form-container h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #0f172a;
+    font-size: 16px;
+    border-left: 4px solid #3b82f6;
+    padding-left: 10px;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    /* パソコンでは自動幅、スマホでは横いっぱいに広げる土台 */
+    flex: 1;
+    min-width: 240px; 
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* 入力・選択コントロール */
+input[type="date"],
+input[type="number"],
+input[type="text"],
+select {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #334155;
+    background-color: #ffffff;
+    transition: all 0.2s;
+    width: 100%; /* 横幅いっぱいにフィットさせる */
+    box-sizing: border-box;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.equals-sign {
+    font-weight: bold;
+    color: #94a3b8;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* スマホでは「＝」記号を非表示にする（縦に並ぶため不要になる） */
+@media (max-width: 768px) {
+    .equals-sign {
+        display: none;
+    }
+}
+
+.side-badge {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-right: 4px;
+}
+.badge-deb { background-color: #dbeafe; color: #1e40af; }
+.badge-cr { background-color: #fef3c7; color: #92400e; }
+
+/* ボタン類 */
+button {
+    padding: 9px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+
+@media (max-width: 480px) {
+    button {
+        width: 100%; /* 超小型スマホではボタンも縦に並べて押しやすくする */
+        margin-bottom: 10px;
+        margin-left: 0 !important;
+    }
+}
+
+#btn-submit {
+    background-color: #3b82f6;
+    color: #ffffff;
+}
+#btn-submit:hover { background-color: #2563eb; }
+
+#btn-reset {
+    background-color: #fff1f2;
+    color: #e11d48;
+    border: 1px solid #fecdd3;
+}
+#btn-reset:hover { background-color: #ffe4e6; }
+
+
+/* =========================================================================
+   📊 財務諸表（B/S・P/L）テーブルデザイン
+   ========================================================================= */
+.reports-wrapper {
+    display: flex;
+    gap: 30px;
+}
+
+/* 📱 重要：スマホではB/SとP/Lを左右ではなく「縦並び」にする */
+@media (max-width: 1024px) {
+    .reports-wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+.report-box {
+    flex: 1;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.report-box h2 {
+    font-size: 18px;
+    color: #1e293b;
+    margin-top: 0;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+    font-size: 13px;
+}
+
+th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 10px 8px;
+    text-align: left;
+}
+
+td {
+    border-bottom: 1px solid #f1f5f9;
+    padding: 8px 8px;
+    color: #334155;
+    vertical-align: middle;
+}
+
+.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+}
+
+.section-title {
+    background-color: #f8fafc !important;
+    font-weight: bold;
+    color: #1e293b;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+}
+.section-title td {
+    padding: 6px 8px;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tfoot tr {
+    background-color: #f8fafc;
+    font-weight: bold;
+}
+tfoot td {
+    border-top: 2px solid #e2e8f0;
+    border-bottom: 2px solid #e2e8f0;
+    color: #0f172a;
+    padding: 12px 8px;
+}
+
+
+/* =========================================================================
+   📜 仕訳帳（履歴一覧）デザイン
+   ========================================================================= */
+.ledger-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    margin-top: 30px;
+}
+
+/* スマホの超狭い画面でも表がはみ出さないように、横スクロールできるようにするお守り */
+@media (max-width: 768px) {
+    .ledger-box {
+        padding: 12px;
+        overflow-x: auto;
+    }
+}
